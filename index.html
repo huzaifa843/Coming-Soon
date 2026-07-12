@@ -155,51 +155,13 @@
     <h1>Coming Soon</h1>
 
     <p class="tagline">
-        We are building something amazing for you.<br>
+       I am building something amazing for you.<br>
         Stay tuned and be the first to know when we launch!
     </p>
 
-    <div class="subscribe-box">
-        <input type="email" id="email" placeholder="Enter your email address">
-        <button onclick="subscribe()">Notify Me</button>
-    </div>
-
-    <p id="message"></p>
-
-    <div class="socials">
-        <!-- <a href="#">Facebook</a>
-        <a href="#">Instagram</a>
-        <a href="#">Twitter</a> -->
-        <a href="linkedin.com/in/md-huzaifa-7a4442259">LinkedIn</a>
-        
-    </div>
+    
 </div>
 
-<script>
-function subscribe() {
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message");
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if(email === ""){
-        message.innerHTML = "⚠ Please enter your email address.";
-        message.style.color = "#ffd700";
-        return;
-    }
-
-    if(!emailPattern.test(email)){
-        message.innerHTML = "❌ Please enter a valid email address.";
-        message.style.color = "#ff6b6b";
-        return;
-    }
-
-    message.innerHTML = "✅ Thank you! We'll notify you when we launch.";
-    message.style.color = "#7CFC00";
-
-    document.getElementById("email").value = "";
-}
-</script>
 
 </body>
 </html>
