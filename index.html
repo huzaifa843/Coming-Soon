@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        overflow:hidden;
+        color:#fff;
+    }
+
+    .container{
+        text-align:center;
+        max-width:700px;
+        padding:40px;
+    }
+
+    .rocket{
+        font-size:80px;
+        animation:float 3s ease-in-out infinite;
+    }
+
+    h1{
+        font-size:4rem;
+        margin:20px 0;
+        letter-spacing:2px;
+    }
+
+    .tagline{
+        font-size:1.2rem;
+        line-height:1.8;
+        color:#e0e0e0;
+        margin-bottom:35px;
+    }
+
+    .badge{
+        display:inline-block;
+        padding:12px 25px;
+        background:rgba(255,255,255,0.15);
+        border:1px solid rgba(255,255,255,0.2);
+        border-radius:50px;
+        backdrop-filter:blur(10px);
+        margin-bottom:25px;
+        font-weight:600;
+        letter-spacing:1px;
+    }
+
+    .subscribe-box{
+        display:flex;
+        justify-content:center;
+        gap:10px;
+        flex-wrap:wrap;
+    }
+
+    .subscribe-box input{
+        width:350px;
+        max-width:100%;
+        padding:15px 20px;
+        border:none;
+        border-radius:50px;
+        outline:none;
+        font-size:1rem;
+    }
+
+    .subscribe-box button{
+        padding:15px 30px;
+        border:none;
+        border-radius:50px;
+        background:#fff;
+        color:#1e3c72;
+        font-weight:600;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    .subscribe-box button:hover{
+        transform:translateY(-3px);
+        box-shadow:0 10px 20px rgba(0,0,0,.2);
+    }
+
+    #message{
+        margin-top:20px;
+        font-size:1rem;
+        font-weight:500;
+    }
+
+    .socials{
+        margin-top:40px;
+    }
+
+    .socials a{
+        color:white;
+        text-decoration:none;
+        margin:0 10px;
+        font-size:1.1rem;
+        transition:.3s;
+    }
+
+    .socials a:hover{
+        color:#ffd700;
+    }
+
+    @keyframes float{
+        0%,100%{
+            transform:translateY(0);
+        }
+        50%{
+            transform:translateY(-15px);
+        }
+    }
+
+    @media(max-width:768px){
+        h1{
+            font-size:2.8rem;
+        }
+
+        .tagline{
+            font-size:1rem;
+        }
+
+        .subscribe-box{
+            flex-direction:column;
+            align-items:center;
+        }
+
+        .subscribe-box input,
+        .subscribe-box button{
+            width:100%;
+            max-width:350px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="rocket">🚀</div>
+
+    <div class="badge">NEW WEBSITE LAUNCHING SOON</div>
+
+    <h1>Coming Soon</h1>
+
+    <p class="tagline">
+        We are building something amazing for you.<br>
+        Stay tuned and be the first to know when we launch!
+    </p>
+
+    <div class="subscribe-box">
+        <input type="email" id="email" placeholder="Enter your email address">
+        <button onclick="subscribe()">Notify Me</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div class="socials">
+        <!-- <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a> -->
+        <a href="linkedin.com/in/md-huzaifa-7a4442259">LinkedIn</a>
+        
+    </div>
+</div>
+
+<script>
+function subscribe() {
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message");
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(email === ""){
+        message.innerHTML = "⚠ Please enter your email address.";
+        message.style.color = "#ffd700";
+        return;
+    }
+
+    if(!emailPattern.test(email)){
+        message.innerHTML = "❌ Please enter a valid email address.";
+        message.style.color = "#ff6b6b";
+        return;
+    }
+
+    message.innerHTML = "✅ Thank you! We'll notify you when we launch.";
+    message.style.color = "#7CFC00";
+
+    document.getElementById("email").value = "";
+}
+</script>
+
+</body>
+</html>
